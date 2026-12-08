@@ -22,6 +22,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/drizzle ./drizzle
 COPY --from=builder /app/scripts/migrate.mjs /app/scripts/bootstrap-admin.mjs ./scripts/
 COPY --from=builder /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
+# Next writes optimised images and data-cache entries here at runtime.
+RUN mkdir -p .next/cache && chown -R app:app .next/cache
 USER app
 EXPOSE 3000
 CMD ["sh", "-c", "node scripts/migrate.mjs && node scripts/bootstrap-admin.mjs && node server.js"]
