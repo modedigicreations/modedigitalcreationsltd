@@ -1,0 +1,77 @@
+# MODE Digital Creations — website
+
+The public website for MODE Digital Creations Limited: products, services, company pages, contact form, newsletter and a staff-run blog.
+
+- **Next.js 16** (App Router, Turbopack), **React 19**, **Tailwind CSS 4**
+- **PostgreSQL** with **Drizzle ORM**
+- **better-auth** for staff sign-in (no public sign-up)
+- **TipTap** editor for blog posts; images are re-encoded to WebP and stored in Postgres
+
+## Run locally
+
+```bash
+bun install
+cp .env.example .env          # then fill in BETTER_AUTH_SECRET
+bun run db:migrate
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a-long-password' ADMIN_NAME='Your Name' bun run seed:admin
+bun run dev
+```
+
+Open http://localhost:3000. Staff sign in at `/admin/login`.
+
+## Content
+
+Most page content (products, services, team, FAQs, testimonials, company details) lives in `lib/content.ts`.
+Images are in `public/images` (`products/`, `site/`, `team/`, `logos/`).
+
+Blog posts are managed in the admin area (`/admin`): write in the editor, paste or import a Word (.docx) file,
+add a featured image, set search title and description, then publish now or schedule a date.
+
+To copy the posts from the old WordPress site (safe to run more than once):
+
+```bash
+bun run import:wordpress
+```
+
+Old WordPress post URLs (`/YYYY/MM/DD/slug`, `/category/...`, `/faqs`, `/privacy-policy`) redirect to their new pages.
+
+## Admin roles
+
+- **Editor**: write, publish and delete posts; read contact messages.
+- **Admin**: everything editors can do, plus staff accounts, deleting messages and managing subscribers (CSV export).
+
+## Tests
+
+```bash
+bun run test        # unit tests
+bun run build && bun run test:e2e   # browser tests at phone (390px) and desktop widths
+```
+
+The browser tests need a local Postgres database named `mode_site_test` (override with `E2E_DATABASE_URL`).
+**It is wiped on every run.**
+
+## Deploy on Railway
+
+1. Create a project with a **PostgreSQL** service and a service from this repository. Railway builds with the `Dockerfile`.
+2. Set these variables on the web service:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
+   | `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32` |
+   | `BETTER_AUTH_URL` | `https://modedigitalcreations.ng` |
+   | `SITE_URL` | `https://modedigitalcreations.ng` |
+   | `RESEND_API_KEY` | optional: emails each contact message |
+   | `EMAIL_FROM` | e.g. `MODE Digital Creations <no-reply@modedigitalcreations.ng>` (domain verified in Resend) |
+   | `CONTACT_NOTIFY_TO` | inbox for contact-form messages |
+
+3. Deploy. Database migrations run automatically when the container starts.
+4. Create the first admin from your machine, using the database's public URL:
+
+   ```bash
+   DATABASE_URL='<public postgres url>' ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a-long-password' bun run seed:admin
+   ```
+
+5. Optionally import the old blog posts the same way with `bun run import:wordpress`.
+6. Add the custom domains (`modedigitalcreations.ng` and `www.modedigitalcreations.ng`) in Railway and point DNS at them.
+   Both the bare and `www` domains are accepted for staff sign-in.

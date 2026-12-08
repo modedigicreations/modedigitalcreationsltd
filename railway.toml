@@ -1,0 +1,8 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/robots.txt"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
