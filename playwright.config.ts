@@ -26,6 +26,11 @@ export default defineConfig({
       SITE_URL: `http://localhost:${PORT}`,
       BETTER_AUTH_SECRET: "e2e-secret-e2e-secret-e2e-secret-0123456789",
       RESEND_API_KEY: "",
+      // Contact emails go to a local catcher started by the contact-form test.
+      SMTP_HOST: "127.0.0.1",
+      SMTP_PORT: "2526",
+      SMTP_SECURE: "false",
+      CONTACT_NOTIFY_TO: "",
     },
   },
 });

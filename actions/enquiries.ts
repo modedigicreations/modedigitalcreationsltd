@@ -3,7 +3,7 @@
 import { and, eq, gte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { contactMessage, subscriber } from "@/db/schema";
-import { sendEmail } from "@/lib/email";
+import { CONTACT_INBOX, sendEmail } from "@/lib/email";
 import { rateLimit } from "@/lib/rate-limit";
 import { callerIpHash } from "@/lib/request-meta";
 import { contactSchema, fieldErrors, newsletterSchema, type FormState } from "@/lib/validation";
@@ -38,15 +38,13 @@ export async function submitContactAction(_prev: FormState, formData: FormData):
     const d = parsed.data;
     await db.insert(contactMessage).values({ ...d, ipHash });
 
-    const to = process.env.CONTACT_NOTIFY_TO;
-    if (to) {
-      await sendEmail({
-        to,
-        replyTo: d.email,
-        subject: `Website enquiry: ${d.topic}`,
-        text: `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone ?? "-"}\nCompany: ${d.company ?? "-"}\nTopic: ${d.topic}\n\n${d.message}`,
-      });
-    }
+    // Saved above either way, so a mail outage never loses an enquiry.
+    await sendEmail({
+      to: CONTACT_INBOX,
+      replyTo: d.email,
+      subject: `Website enquiry: ${d.topic}`,
+      text: `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone ?? "-"}\nCompany: ${d.company ?? "-"}\nTopic: ${d.topic}\n\n${d.message}`,
+    });
     return { ok: true, message: "Thanks! Your message has reached our team. We usually reply within one working day." };
   } catch (e) {
     console.error("contact submit failed", e);

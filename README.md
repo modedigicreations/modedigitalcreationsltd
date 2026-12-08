@@ -65,9 +65,10 @@ The browser tests need a local Postgres database named `mode_site_test` (overrid
    | `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32` |
    | `BETTER_AUTH_URL` | `https://modedigitalcreations.ng` |
    | `SITE_URL` | `https://modedigitalcreations.ng` |
-   | `RESEND_API_KEY` | optional: emails each contact message |
-   | `EMAIL_FROM` | e.g. `MODE Digital Creations <no-reply@modedigitalcreations.ng>` (domain verified in Resend) |
-   | `CONTACT_NOTIFY_TO` | inbox for contact-form messages |
+   | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | the mailbox that sends contact-form emails (port 465 uses SSL; set `SMTP_SECURE=false` for 587) |
+   | `RESEND_API_KEY` | alternative to SMTP: send through Resend instead |
+   | `EMAIL_FROM` | the sender, e.g. `MODE Digital Creations <no-reply@modedigitalcreations.ng>`; with SMTP it must be an address that mailbox may send as |
+   | `CONTACT_NOTIFY_TO` | inbox for contact-form messages (defaults to `info@modedigitalcreations.ng`) |
    | `ADMIN_EMAIL` | the first admin login, e.g. `admin@modedigitalcreations.ng` |
    | `ADMIN_PASSWORD` | its temporary password (10+ characters) |
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { startSmtpSink } from "./smtp-sink";
 
 async function noHorizontalScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -51,7 +52,8 @@ test("old WordPress URLs redirect", async ({ page }) => {
   await expect(page).toHaveURL(/\/privacy$/);
 });
 
-test("contact form validates then sends", async ({ page }) => {
+test("contact form validates then emails info@", async ({ page }) => {
+  const sink = await startSmtpSink(2526);
   await page.goto("/contact");
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText("Please enter your name.")).toBeVisible();
@@ -61,6 +63,13 @@ test("contact form validates then sends", async ({ page }) => {
   await page.getByLabel("Message").fill("I would like a demo of MODECBT for our school.");
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText(/thank|received|get back/i)).toBeVisible();
+  await expect.poll(() => sink.messages.length, { timeout: 15_000 }).toBe(1);
+  const mail = sink.messages[0];
+  expect(mail.to).toEqual(["info@modedigitalcreations.ng"]);
+  expect(mail.data).toMatch(/^Subject: Website enquiry:/m);
+  expect(mail.data).toMatch(/^Reply-To: ada\+/im);
+  expect(mail.data).toContain("I would like a demo of MODECBT");
+  await sink.close();
 });
 
 test("newsletter sign-up", async ({ page }) => {
