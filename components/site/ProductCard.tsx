@@ -12,7 +12,7 @@ export function ProductCard({ product, size = "md", priority = false }: { produc
     >
       <Image
         src={product.image}
-        alt={`${product.name} ${product.screenshot ? "website" : "logo"}`}
+        alt={product.imageAlt ?? `${product.name} ${product.screenshot ? "website" : "logo"}`}
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         priority={priority}

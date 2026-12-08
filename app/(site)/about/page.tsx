@@ -34,14 +34,21 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-3xl">
-            <Image src="/images/site/business.webp" alt="Colleagues shaking hands at a business meeting" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <div className="relative col-span-2 overflow-hidden rounded-3xl shadow-lg ring-1 ring-line">
+            <Image
+              src="/images/promos/modeschools-modern-school.webp"
+              alt="Modeschools campaign flyer: Built for the modern school, with fees, exams, parent communication, admissions, AI lesson planning and transport in one platform."
+              width={1400}
+              height={1074}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="block h-auto w-full"
+            />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <Image src="/images/site/training-team.webp" alt="MODE trainers at a digital skills programme" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
-            <Image src="/images/site/mission.webp" alt="Team members joining hands" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+            <Image src="/images/site/campaign-student.webp" alt="A smiling secondary school student from our Modeschools campaign" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
           </div>
         </div>
       </section>

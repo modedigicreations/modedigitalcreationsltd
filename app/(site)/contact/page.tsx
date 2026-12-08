@@ -37,7 +37,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         </div>
         <div className="space-y-6">
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
-            <Image src="/images/site/support.webp" alt="A member of our support team on a headset" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/site/campaign-students.webp" alt="Two smiling secondary school students in uniform, from our Modeschools campaign" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <ul className="space-y-4">
             <Item icon={Phone} title="Call us">

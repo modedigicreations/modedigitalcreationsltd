@@ -48,6 +48,10 @@ export type Product = {
   image: string;
   /** True when the image is a real screenshot of the product. */
   screenshot: boolean;
+  /** Overrides the default alt text for `image`. */
+  imageAlt?: string;
+  /** Campaign flyers and other promotional images, shown in full on the product page. */
+  gallery?: { src: string; alt: string; width: number; height: number }[];
   accent: string;
 };
 
@@ -71,6 +75,26 @@ export const products: Product[] = [
     ],
     image: "/images/products/modeschools.webp",
     screenshot: true,
+    gallery: [
+      {
+        src: "/images/promos/modeschools-smarter-system.webp",
+        alt: "Modeschools flyer: Your school deserves a smarter system. Fees and online payments, exams, CBT and results, school and parent communication, admissions and student records, AI lesson planner, transport and hostel.",
+        width: 1127,
+        height: 1600,
+      },
+      {
+        src: "/images/promos/modeschools-modern-school.webp",
+        alt: "Modeschools flyer: Built for the modern school. Tools for nursery, primary and secondary schools to simplify operations and take control.",
+        width: 1400,
+        height: 1074,
+      },
+      {
+        src: "/images/promos/modeschools-digital-ecosystem.webp",
+        alt: "Modeschools flyer: The modern school is no longer just a building, it is a digital ecosystem. Student, fees, exams and lesson management.",
+        width: 750,
+        height: 900,
+      },
+    ],
     accent: "#2563eb",
   },
   {
@@ -90,8 +114,17 @@ export const products: Product[] = [
       "XP, streaks, leaderboards and friendly duels",
       "School and enterprise plans",
     ],
-    image: "/images/products/modecbt.webp",
+    image: "/images/products/modecbt-campaign.webp",
     screenshot: false,
+    imageAlt: "ModeCBT campaign: Clock it like a pro. Get familiar with computer-based testing before the real thing.",
+    gallery: [
+      {
+        src: "/images/promos/modecbt-clock-it.webp",
+        alt: "ModeCBT flyer: Clock it like a pro. Prepare, practise and perform for JAMB, WAEC and NECO. Practise past questions, improve speed and time management, get comfortable with CBT exams, find weak areas and learn with AI.",
+        width: 864,
+        height: 1080,
+      },
+    ],
     accent: "#16a34a",
   },
   {

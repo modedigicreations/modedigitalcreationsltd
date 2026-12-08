@@ -66,8 +66,15 @@ export default function ServicesPage() {
 
       <section className="container-x py-16">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-3xl">
-            <Image src="/images/site/workspace.webp" alt="A developer working on a laptop and phone" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <div className="mx-auto w-full max-w-md overflow-hidden rounded-3xl shadow-lg ring-1 ring-line">
+            <Image
+              src="/images/promos/modeschools-digital-ecosystem.webp"
+              alt="Modeschools, one of the platforms we built: the modern school is a digital ecosystem, with student, fees, exams and lesson management."
+              width={750}
+              height={900}
+              sizes="(min-width: 1024px) 28rem, 100vw"
+              className="block h-auto w-full"
+            />
           </div>
           <div>
             <h2 className="text-3xl font-bold text-ink">How we work</h2>

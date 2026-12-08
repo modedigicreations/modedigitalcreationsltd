@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </div>
             <Image
               src={p.image}
-              alt={p.screenshot ? `${p.name} home page` : `${p.name} logo`}
+              alt={p.imageAlt ?? (p.screenshot ? `${p.name} home page` : `${p.name} logo`)}
               width={1200}
               height={750}
               priority
@@ -112,6 +112,22 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </Link>
         </aside>
       </section>
+
+      {p.gallery && p.gallery.length > 0 && (
+        <section className="border-t border-line py-16">
+          <div className="container-x">
+            <h2 className="text-2xl font-bold text-ink sm:text-3xl">From our campaigns</h2>
+            <p className="mt-2 text-muted">See how we talk about {p.name} to the people it serves.</p>
+            <div className={`mt-8 grid items-start gap-6 ${p.gallery.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : "max-w-md"}`}>
+              {p.gallery.map((g) => (
+                <a key={g.src} href={g.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-2xl shadow-lg ring-1 ring-line transition-transform hover:-translate-y-1">
+                  <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="block h-auto w-full" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="border-t border-line bg-paper py-16">

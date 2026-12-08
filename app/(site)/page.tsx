@@ -222,7 +222,7 @@ export default async function HomePage() {
         </div>
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-            <Image src="/images/site/support.webp" alt="A MODE support agent wearing a headset, ready to help" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/site/campaign-teacher.webp" alt="A smiling teacher giving an OK sign, from our Modeschools campaign" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div className="absolute -bottom-6 left-4 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-line sm:left-8">
             <p className="text-sm font-semibold text-ink">Talk to us</p>
