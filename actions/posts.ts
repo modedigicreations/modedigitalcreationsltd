@@ -169,3 +169,28 @@ export async function importDocxAction(formData: FormData): Promise<Result<{ doc
     return fail(e, "Could not read that Word file.");
   }
 }
+
+let importRunning = false;
+
+/** Admin only: copy the posts from the old WordPress site. Skips posts already imported. */
+export async function importWordPressAction(): Promise<Result<{ imported: number; found: number }>> {
+  try {
+    await requireStaff("admin");
+    if (importRunning) return { ok: false, error: "An import is already running. Give it a minute." };
+    importRunning = true;
+    try {
+      const { importWordPressPosts } = await import("@/lib/wordpress-import");
+      const r = await importWordPressPosts(undefined, (line) => console.log(`[wp-import] ${line}`));
+      refreshBlog([]);
+      return {
+        ok: true,
+        data: r,
+        message: r.imported ? `Imported ${r.imported} of ${r.found} posts from the old website.` : `Nothing new to import (${r.found} posts found, all already here).`,
+      };
+    } finally {
+      importRunning = false;
+    }
+  } catch (e) {
+    return fail(e, "Could not reach the old website. Check it is still online and try again.");
+  }
+}

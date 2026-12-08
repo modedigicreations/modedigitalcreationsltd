@@ -2,11 +2,12 @@ import Link from "next/link";
 import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { blogPost } from "@/db/schema";
+import { ImportWordPressButton } from "@/components/admin/ImportWordPressButton";
 import { formatPostDate } from "@/lib/blog";
 import { requireStaffPage } from "@/lib/session";
 
 export default async function AdminPostsPage() {
-  await requireStaffPage();
+  const me = await requireStaffPage();
   const posts = await db
     .select({ id: blogPost.id, title: blogPost.title, slug: blogPost.slug, status: blogPost.status, category: blogPost.category, publishedAt: blogPost.publishedAt, updatedAt: blogPost.updatedAt })
     .from(blogPost)
@@ -16,9 +17,12 @@ export default async function AdminPostsPage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-ink">Blog posts</h1>
-        <Link href="/admin/posts/new" className="btn-primary">
-          New post
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          {me.role === "admin" && <ImportWordPressButton />}
+          <Link href="/admin/posts/new" className="btn-primary">
+            New post
+          </Link>
+        </div>
       </div>
       {posts.length === 0 ? (
         <div className="card mt-6 p-10 text-center text-muted">No posts yet. Write your first one.</div>
