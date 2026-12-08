@@ -21,7 +21,11 @@ Open http://localhost:3000. Staff sign in at `/admin/login`.
 
 ## Content
 
-Most page content (products, services, team, FAQs, testimonials, company details) lives in `lib/content.ts`.
+Most page content (products, services, FAQs, testimonials, company details) lives in `lib/content.ts`.
+
+**The team page is edited in the admin area** (`/admin/team`): add people, change names, roles, bios and photos,
+reorder them, or hide someone without deleting their profile. No code change or redeploy is needed.
+
 Images are in `public/images` (`products/`, `site/`, `team/`, `logos/`).
 
 Blog posts are managed in the admin area (`/admin`): write in the editor, paste or import a Word (.docx) file,
@@ -37,8 +41,8 @@ Old WordPress post URLs (`/YYYY/MM/DD/slug`, `/category/...`, `/faqs`, `/privacy
 
 ## Admin roles
 
-- **Editor**: write, publish and delete posts; read contact messages.
-- **Admin**: everything editors can do, plus staff accounts, deleting messages and managing subscribers (CSV export).
+- **Editor**: write, publish and delete posts; edit the team page; read contact messages.
+- **Admin**: everything editors can do, plus staff accounts, removing team members, deleting messages and managing subscribers (CSV export).
 
 ## Tests
 
@@ -64,9 +68,14 @@ The browser tests need a local Postgres database named `mode_site_test` (overrid
    | `RESEND_API_KEY` | optional: emails each contact message |
    | `EMAIL_FROM` | e.g. `MODE Digital Creations <no-reply@modedigitalcreations.ng>` (domain verified in Resend) |
    | `CONTACT_NOTIFY_TO` | inbox for contact-form messages |
+   | `ADMIN_EMAIL` | the first admin login, e.g. `admin@modedigitalcreations.ng` |
+   | `ADMIN_PASSWORD` | its temporary password (10+ characters) |
 
-3. Deploy. Database migrations run automatically when the container starts.
-4. Create the first admin from your machine, using the database's public URL:
+3. Deploy. On every start the container applies database migrations, then creates the `ADMIN_EMAIL` account
+   if it doesn't exist yet. It never overwrites an existing password (set `ADMIN_RESET_PASSWORD=true` for one
+   deploy if the admin is locked out). After the first sign-in, change the password under **My account** and
+   delete `ADMIN_PASSWORD` from Railway.
+4. Alternatively, create admins from your machine using the database's public URL:
 
    ```bash
    DATABASE_URL='<public postgres url>' ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a-long-password' bun run seed:admin

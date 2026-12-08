@@ -432,49 +432,6 @@ export const services: Service[] = [
   },
 ];
 
-export type TeamMember = { name: string; role: string; bio: string; photo?: string };
-
-export const team: TeamMember[] = [
-  {
-    name: "Davids Ogan",
-    role: "MD/CEO",
-    bio:
-      "Davids Ogan is an entrepreneur and leader with a passion for technology and innovation. With a background in Business Administration and creative writing (B.Sc. and Mini-MBA), he has founded several start-ups and has a track record of spotting market opportunities and building high-performing teams to deliver them.",
-    photo: "/images/team/davids-ogan.webp",
-  },
-  {
-    name: "Olumide Ero-Phillips C.S",
-    role: "Project Director/Operations",
-    bio:
-      "An entrepreneur at heart and the driving force behind several successful enterprises spanning the public and private sectors of the Nigerian economy, known for disciplined pursuit of excellence.",
-    photo: "/images/team/olumide-ero-phillips.webp",
-  },
-  {
-    name: "Tari Meli",
-    role: "Business Developer",
-    bio:
-      "A business development manager with over a decade of experience driving revenue growth and building strategic partnerships across industries, focused on new opportunities and long-term client relationships.",
-  },
-  {
-    name: "Emmanuel Bassey Joe",
-    role: "Head, AI Development",
-    bio:
-      "Leads MODE's AI team: research, development and delivery of AI-driven tools and automation across our products and client work, mentoring junior developers and setting how we use AI responsibly.",
-  },
-  {
-    name: "Nwabueze Okemini Wisdom",
-    role: "Web Developer",
-    bio:
-      "A graduate of Electrical/Electronics Engineering Technology (distinction) with strong analytical and programming skills, and experience with generative AI tools and prompt engineering.",
-    photo: "/images/team/nwabueze-okemini.webp",
-  },
-  {
-    name: "Obawharhe Nelson-Jnr Gbagbeke",
-    role: "Web Designer (Freelance)",
-    bio: "A web designer and developer affiliated with MODE, and a Mass Communication graduate with a knack for technology.",
-  },
-];
-
 export type Testimonial = { quote: string; name: string; role: string };
 
 // Carried over from the previous website. Confirm these are real before launch.

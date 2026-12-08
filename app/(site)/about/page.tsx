@@ -45,7 +45,7 @@ export default function AboutPage() {
             />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
-            <Image src="/images/site/training-team.webp" alt="MODE trainers at a digital skills programme" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+            <Image src="/images/site/campaign-students-square.webp" alt="Two smiling secondary school students in uniform, from our Modeschools campaign" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <Image src="/images/site/campaign-student.webp" alt="A smiling secondary school student from our Modeschools campaign" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />

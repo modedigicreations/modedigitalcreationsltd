@@ -94,11 +94,11 @@ export default async function HomePage() {
         <div className="relative">
           <div className="relative aspect-square overflow-hidden rounded-3xl">
             <Image
-              src="/images/site/training-team.webp"
-              alt="MODE team members in branded T-shirts at a digital skills training programme"
+              src="/images/site/campaign-student.webp"
+              alt="A smiling secondary school student from our Modeschools campaign"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
           <div className="absolute -right-3 -bottom-6 max-w-64 rounded-2xl bg-white p-5 shadow-xl ring-1 ring-line sm:-right-6">

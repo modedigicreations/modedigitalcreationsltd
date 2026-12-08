@@ -20,8 +20,8 @@ COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 # migrations + the migrate script's dependencies run before the server starts
 COPY --from=builder /app/drizzle ./drizzle
-COPY --from=builder /app/scripts/migrate.mjs ./scripts/migrate.mjs
+COPY --from=builder /app/scripts/migrate.mjs /app/scripts/bootstrap-admin.mjs ./scripts/
 COPY --from=builder /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
 USER app
 EXPOSE 3000
-CMD ["sh", "-c", "node scripts/migrate.mjs && node server.js"]
+CMD ["sh", "-c", "node scripts/migrate.mjs && node scripts/bootstrap-admin.mjs && node server.js"]

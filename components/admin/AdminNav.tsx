@@ -11,6 +11,7 @@ export function AdminNav({ name, role, newMessages }: { name: string; role: "adm
   const links = [
     { href: "/admin", label: "Posts", match: (p: string) => p === "/admin" || p.startsWith("/admin/posts") },
     { href: "/admin/messages", label: newMessages ? `Messages (${newMessages})` : "Messages", match: (p: string) => p.startsWith("/admin/messages") },
+    { href: "/admin/team", label: "Team", match: (p: string) => p.startsWith("/admin/team") },
     { href: "/admin/subscribers", label: "Subscribers", match: (p: string) => p.startsWith("/admin/subscribers") },
     ...(role === "admin" ? [{ href: "/admin/staff", label: "Staff", match: (p: string) => p.startsWith("/admin/staff") }] : []),
     { href: "/admin/account", label: "My account", match: (p: string) => p.startsWith("/admin/account") },

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
-import { team } from "@/lib/content";
+import { connection } from "next/server";
+import { getPublishedTeam } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "Our team",
@@ -18,7 +19,9 @@ function initials(name: string) {
     .join("");
 }
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  await connection();
+  const team = await getPublishedTeam();
   return (
     <>
       <PageHero
@@ -27,9 +30,10 @@ export default function TeamPage() {
         intro="Quality, skills and passion: a disciplined team of builders, trainers and problem-solvers."
       />
       <section className="container-x py-16 lg:py-20">
+        {team.length === 0 && <p className="text-center text-muted">Team profiles are being updated. Please check back soon.</p>}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((m) => (
-            <article key={m.name} className="card overflow-hidden">
+            <article key={m.id} className="card overflow-hidden">
               <div className="relative aspect-[4/3] bg-gradient-to-br from-navy-900 to-brand-700">
                 {m.photo ? (
                   <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
@@ -44,7 +48,7 @@ export default function TeamPage() {
               <div className="p-6">
                 <p className="text-xs font-semibold tracking-wider text-crown-600 uppercase">{m.role}</p>
                 <h2 className="mt-1 text-xl font-bold text-ink">{m.name}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{m.bio}</p>
+                {m.bio && <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-muted">{m.bio}</p>}
               </div>
             </article>
           ))}

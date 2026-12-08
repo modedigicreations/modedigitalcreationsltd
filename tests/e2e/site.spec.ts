@@ -76,7 +76,7 @@ test("admin is gated", async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/login/);
 });
 
-test("staff can publish a post that appears on the blog", async ({ page }) => {
+test("staff can publish a post and update the team page", async ({ page }) => {
   const title = `E2E post ${test.info().project.name} ${Date.now()}`;
   await page.goto("/admin/login");
   await page.getByLabel("Email", { exact: true }).fill("e2e-admin@example.test");
@@ -103,4 +103,41 @@ test("staff can publish a post that appears on the blog", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText(title);
   await expect(page.getByText("written by the end-to-end test").first()).toBeVisible();
   await noHorizontalScroll(page);
+
+  // The team page is edited from the admin area too, with no code change.
+  const project = test.info().project.name;
+  await page.goto("/admin");
+  await page.getByRole("link", { name: "Team", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Team", exact: true })).toBeVisible();
+
+  // edit an existing member
+  await page.getByRole("link", { name: "Tari Meli" }).click();
+  const role = `Head of Partnerships ${project}`;
+  await page.getByLabel("Role or job title").fill(role);
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved");
+
+  // add a new member, hidden at first
+  const name = `Ada Test ${project}`;
+  await page.goto("/admin/team/new");
+  await page.getByLabel("Full name").fill(name);
+  await page.getByLabel("Role or job title").fill("Product Designer");
+  await page.getByLabel("Short bio").fill("Designs friendly product experiences.");
+  await page.getByLabel("Show on the public team page").uncheck();
+  await page.getByRole("button", { name: "Add to team" }).click();
+  await expect(page.getByRole("status")).toContainText("Team member added");
+
+  await page.goto("/team");
+  await expect(page.getByText(role)).toBeVisible();
+  await expect(page.getByText(name)).toHaveCount(0);
+  await noHorizontalScroll(page);
+
+  // publish them
+  await page.goto("/admin/team");
+  await page.getByRole("link", { name }).click();
+  await page.getByLabel("Show on the public team page").check();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved");
+  await page.goto("/team");
+  await expect(page.getByRole("heading", { name })).toBeVisible();
 });
