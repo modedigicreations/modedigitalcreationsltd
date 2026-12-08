@@ -85,15 +85,18 @@ export async function removeStaffAction(id: string): Promise<Result> {
     if (id === me.id) return { ok: false, error: "You can't remove your own account." };
     const target = await db.query.user.findFirst({ where: eq(user.id, id) });
     if (!target) return { ok: false, error: "Account not found." };
-    if (target.role === "admin") {
-      const admins = await db.select({ id: user.id }).from(user).where(eq(user.role, "admin"));
-      if (admins.length <= 1) return { ok: false, error: "Keep at least one admin." };
-    }
-    await db.transaction(async (tx) => {
+    const kept = await db.transaction(async (tx) => {
+      if (target.role === "admin") {
+        // Lock the admin rows so two admins removing each other at once can't leave none.
+        const admins = await tx.select({ id: user.id }).from(user).where(eq(user.role, "admin")).for("update");
+        if (admins.filter((a) => a.id !== id).length < 1) return false;
+      }
       await tx.delete(session).where(eq(session.userId, id));
       await tx.delete(account).where(eq(account.userId, id));
       await tx.delete(user).where(eq(user.id, id));
+      return true;
     });
+    if (!kept) return { ok: false, error: "Keep at least one admin." };
     revalidatePath("/admin/staff");
     return { ok: true, message: "Account removed." };
   } catch (e) {

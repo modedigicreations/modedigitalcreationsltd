@@ -37,7 +37,7 @@ export function sanitizeArticleHtml(html: string) {
   const clean = DOMPurify.sanitize(html, {
     ALLOWED_TAGS: ["p", "br", "strong", "em", "u", "s", "code", "pre", "blockquote", "ul", "ol", "li", "h2", "h3", "h4", "a", "img", "hr"],
     ALLOWED_ATTR: ["href", "src", "alt", "title", "rel", "target", "style"],
-    ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|\/(?!\/)|#)/i,
+    ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|\/(?![\/\\])|#)/i,
   });
   // Only keep text-align styles; drop every other inline style.
   return clean

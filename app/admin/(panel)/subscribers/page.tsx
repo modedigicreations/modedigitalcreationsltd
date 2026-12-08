@@ -13,7 +13,7 @@ export default async function SubscribersPage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-ink">Newsletter subscribers ({rows.length})</h1>
-        {rows.length > 0 && (
+        {rows.length > 0 && staff.role === "admin" && (
           <a href="/admin/subscribers.csv" className="btn-outline">
             Download CSV
           </a>

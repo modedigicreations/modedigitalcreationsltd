@@ -49,7 +49,11 @@ export const auth = betterAuth({
     customRules: { "/sign-in/email": { window: 60, max: 5 } },
   },
   trustedOrigins: trustedOrigins(),
-  advanced: { useSecureCookies: process.env.NODE_ENV === "production" },
+  advanced: {
+    useSecureCookies: process.env.NODE_ENV === "production",
+    // Railway's edge sets X-Real-IP to the visitor's address; a browser can't forge it there.
+    ipAddress: { ipAddressHeaders: ["x-real-ip", "x-forwarded-for"] },
+  },
   plugins: [nextCookies()],
 });
 

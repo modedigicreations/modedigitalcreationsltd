@@ -7,7 +7,9 @@ import { getStaff } from "@/lib/session";
 const cell = (v: string) => `"${(/^[=+\-@\t\r]/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`;
 
 export async function GET() {
-  if (!(await getStaff())) return new Response("Unauthorised", { status: 401 });
+  const staff = await getStaff();
+  if (!staff) return new Response("Unauthorised", { status: 401 });
+  if (staff.role !== "admin") return new Response("Only an admin can export subscribers.", { status: 403 });
   const rows = await db.select().from(subscriber).where(eq(subscriber.unsubscribed, false)).orderBy(asc(subscriber.createdAt));
   const csv = ["email,source,subscribed_at", ...rows.map((r) => [cell(r.email), cell(r.source), cell(r.createdAt.toISOString())].join(","))].join("\r\n");
   return new Response(csv, {
