@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowUpRight, LogIn } from "lucide-react";
 import { products, sectors, services } from "@/lib/content";
 
 type MenuKey = "products" | "services" | "company" | null;
@@ -86,6 +86,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/admin/login"
+            className="hidden min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted hover:bg-paper hover:text-navy-900 lg:inline-flex"
+          >
+            <LogIn className="size-4" aria-hidden /> Staff login
+          </Link>
           <Link href="/contact" className="btn-primary hidden sm:inline-flex">
             Let&apos;s talk
           </Link>
@@ -165,7 +171,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {mobile && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-white lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 top-16 z-40 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-white lg:hidden">
           <nav aria-label="Mobile" className="container-x space-y-6 py-6">
             <MobileGroup title="Products">
               {products.map((p) => (
@@ -196,6 +202,9 @@ export function Header() {
             </MobileGroup>
             <Link href="/contact" className="btn-primary w-full">
               Let&apos;s talk <ArrowUpRight className="size-4" />
+            </Link>
+            <Link href="/admin/login" className="btn-outline w-full">
+              <LogIn className="size-4" aria-hidden /> Staff login
             </Link>
           </nav>
         </div>

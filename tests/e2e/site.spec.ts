@@ -71,6 +71,14 @@ test("newsletter sign-up", async ({ page }) => {
   await expect(form.getByRole("status")).toContainText(/subscribed|thanks|welcome/i);
 });
 
+test("staff login is reachable from the site header", async ({ page, isMobile }) => {
+  await page.goto("/");
+  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("link", { name: "Staff login" }).click();
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  await expect(page.getByRole("heading", { name: "Staff sign in" })).toBeVisible();
+});
+
 test("admin is gated", async ({ page }) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login/);
